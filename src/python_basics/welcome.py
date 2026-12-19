@@ -28,28 +28,40 @@ months = {
     12: "December"
 }
 
-def welcome_msg():
-    now = datetime.now()
-    
-    what_time = now.hour
-    time_of_day = "Morning" if what_time <= 12 else "Evening"
+# This function gets the time of the day, to know how to welcome the user.
+def get_time_of_day(daytime):
 
-    day_number = now.day
-
-    if day_number == 1 or day_number == 21 or day_number == 31:
-        suffix_day = "st"
-    elif day_number == 2 or day_number == 22:
-        suffix_day = "nd"
-    elif day_number == 3 or day_number == 23:
-        suffix_day = "rd"
+    if daytime >= 5 and daytime < 12:
+        the_time_is = "Good morning!"
+    elif daytime >= 12 and daytime < 18:
+        the_time_is = "Good afternoon!"
+    elif daytime >= 18 and daytime < 21:
+        the_time_is = "Good evening!"
     else:
-        suffix_day = "th"
+        the_time_is = "It's night time."
 
-    daytime_msg = f"Good {time_of_day}!"
-    date_msg = f"Today is {days_of_the_week.get(now.isoweekday())} {now.day}{suffix_day} of {months.get(now.month)} {now.year}."
-    time_msg = f"The time is: {now.hour}:{now.strftime("%M")}."
-    message = f"{daytime_msg} {date_msg} {time_msg}"
+    return the_time_is
 
-    return message
+# This function gets the day, month and year and writes a message.
+# !!! day_name gets the number to give the name of the week day --- day_number gets the number of the day in the month.
+def get_date_message(day_name, day_number, month_number, current_year):
+    # We get the date and write the message here.
+    current_day = days_of_the_week.get(day_name)
+    current_month = months.get(month_number)
+
+    day_message = f"Today is {current_day}, {current_month} {day_number}, {current_year}"
+    
+    return day_message
+
+# Main function.
+def welcome_msg():
+    # Only in this function we get the time because is the main one, and we need the time when this is running.
+    now = datetime.now()
+
+    # We call the functions here:
+    what_time = get_time_of_day(now.hour)
+    date_msg = get_date_message(now.isoweekday(), now.day, now.month, now.year)
+
+    return f"{now.strftime('%H:%M')}\n{what_time}\n{date_msg}"
 
 print(welcome_msg())
