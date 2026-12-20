@@ -63,5 +63,3 @@ def welcome_msg():
     date_msg = get_date_message(now.isoweekday(), now.day, now.month, now.year)
 
     return f"{now.strftime('%H:%M')}\n{what_time}\n{date_msg}"
-
-print(welcome_msg())
