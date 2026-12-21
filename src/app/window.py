@@ -81,9 +81,11 @@ def handle_add_url():
 
 # button to add new urls
 add_button = ttk.Button(root, text="Add", style="Custom.TButton", command=handle_add_url)
-add_button.pack()
+add_button.pack(pady=10)
 
 # see saved urls window settings
+
+
 def saved_urls():
     saved_urls_window = tk.Toplevel(root)
     saved_urls_window.title("Saved URLs")
@@ -102,8 +104,22 @@ def saved_urls():
     for url_id, url_data in urls_dict.items():
         tree.insert("", "end", values=(url_id, url_data["name"], url_data["url"]))
 
+    def delete_saved():
+        try:
+            selected = tree.selection()[0]
+            values = tree.item(selected, "values")
+            tree.delete(selected)
+            manager.remove_url(values[0])
+        except IndexError as warning:
+            messagebox.showwarning("Wanrning", f"Select an item first: {warning}")
+        except KeyError as error:
+            messagebox.showerror("Error", f"No ID found: {error}")
+
+    delete_button = ttk.Button(saved_urls_window, text="Delete Selected", command=delete_saved)
+    delete_button.pack(side="right", padx=20)
+
 view_urls_button = ttk.Button(root, text="View saved URLs", command=saved_urls)
-view_urls_button.pack()
+view_urls_button.pack(pady=20)
 
 # Initialize the event cicles of tkinter.
 def create_window():
