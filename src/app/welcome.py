@@ -38,7 +38,7 @@ def get_time_of_day(daytime):
     elif daytime >= 18 and daytime < 21:
         the_time_is = "Good evening!"
     else:
-        the_time_is = "It's night time."
+        the_time_is = "It's night time. HUSS HUSS HUSS"
 
     return the_time_is
 
