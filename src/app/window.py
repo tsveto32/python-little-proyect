@@ -18,22 +18,12 @@ ctypes.windll.gdi32.AddFontResourceExW(
     0
 )
 
-root.title('Startup Assistant')
+root.title('Personal Startup Assistant')
 root.geometry("1280x750")
 root.resizable(False, False)
-
-# Geometry Managers (pack and grid)
-root.rowconfigure(0, weight=1)
-root.rowconfigure(1, weight=1)
-root.rowconfigure(2, weight=1)
-root.rowconfigure(3, weight=1)
-root.rowconfigure(4, weight=1)
-
-root.columnconfigure(0, weight=1)
-root.columnconfigure(1, weight=1)
-root.columnconfigure(2, weight=1)
-root.columnconfigure(3, weight=1)
-root.columnconfigure(4, weight=1)
+root.config(
+    background="#ae6464"
+)
 
 style = ttk.Style()
 
@@ -41,22 +31,29 @@ style.configure(
     "Custom.TButton",
     font=("NDOT 47 (inspired by NOTHING)", 12, "bold"),
     foreground="black",
+    background="#ae6464",
     padding=(20,10),
     relief="raised"
 )
 
-welcome_label = ttk.Label(root, text=welcome_msg(), font=("NDOT 47 (inspired by NOTHING)", 35))
-welcome_label.grid(column=2, row=1, padx=10, pady=10, columnspan=3, rowspan=2)
+welcome_label = ttk.Label(root, text=welcome_msg(), font=("NDOT 47 (inspired by NOTHING)", 25), background="#ae6464")
+welcome_label.pack(padx=10, pady=20)
 
 # input fields for the urls information --- connected to the function handle_add_url which is connected to the button (Add +)
+id_label = ttk.Label(root, text="Desired ID", font=("NDOT 47 (inspired by NOTHING)", 15), background="#ae6464")
+id_label.pack()
 url_id = ttk.Entry(root, style="Custom.TButton")
-url_id.grid(column=1, row=2, pady=10)
+url_id.pack()
 
+name_label = ttk.Label(root, text="Site Name", font=("NDOT 47 (inspired by NOTHING)", 15), background="#ae6464")
+name_label.pack()
 url_name = ttk.Entry(root, style="Custom.TButton")
-url_name.grid(column=1, row=3, pady=10)
+url_name.pack()
 
+url_label = ttk.Label(root, text="Site URL", font=("NDOT 47 (inspired by NOTHING)", 15), background="#ae6464")
+url_label.pack()
 url_entry = ttk.Entry(root, style="Custom.TButton")
-url_entry.grid(column=1, row=4, pady=10)
+url_entry.pack()
 
 # main url manager
 manager = UrlManager(DATA_FILE)
@@ -83,8 +80,30 @@ def handle_add_url():
         messagebox.showerror("Error", f"{error}")
 
 # button to add new urls
-add_button = ttk.Button(root, text="Add +", style="Custom.TButton", command=handle_add_url)
-add_button.grid(column=1, row=1)
+add_button = ttk.Button(root, text="Add", style="Custom.TButton", command=handle_add_url)
+add_button.pack()
+
+# see saved urls window settings
+def saved_urls():
+    saved_urls_window = tk.Toplevel(root)
+    saved_urls_window.title("Saved URLs")
+    saved_urls_window.geometry("720x400")
+
+    tree = ttk.Treeview(saved_urls_window, columns=("ID", "Name", "URL"), show="headings", height=10)
+    tree.heading("ID", text="ID")
+    tree.heading("Name", text="Name")
+    tree.heading("URL", text="URL")
+    tree.column("ID", width=100)
+    tree.column("Name", width=100)
+    tree.column("URL", width=300)
+    tree.pack()
+
+    urls_dict = manager.get_urls()
+    for url_id, url_data in urls_dict.items():
+        tree.insert("", "end", values=(url_id, url_data["name"], url_data["url"]))
+
+view_urls_button = ttk.Button(root, text="View saved URLs", command=saved_urls)
+view_urls_button.pack()
 
 # Initialize the event cicles of tkinter.
 def create_window():
